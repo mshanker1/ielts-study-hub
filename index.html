@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Study Hub - Master Your IELTS General Test</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">IELTS Study Hub</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#study-plan" class="nav-link">Study Plan</a></li>
+                <li><a href="#resources" class="nav-link">Resources</a></li>
+                <li><a href="#vocabulary" class="nav-link">Vocabulary</a></li>
+                <li><a href="#progress" class="nav-link">Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Master Your IELTS General Test</h2>
+                    <p>Comprehensive study resources, personalized plans, and vocabulary building - all free!</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <h3>Reading</h3>
+                            <p>Practice materials & tips</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Listening</h3>
+                            <p>Audio resources & exercises</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Writing</h3>
+                            <p>Sample answers & guidance</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Vocabulary</h3>
+                            <p>1000+ essential words</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="showSection('study-plan')">Create My Study Plan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Plan Section -->
+        <section id="study-plan" class="section">
+            <div class="container">
+                <h2>Personalized Study Plan</h2>
+                <div class="plan-form">
+                    <div class="form-group">
+                        <label for="testDate">Test Date:</label>
+                        <input type="date" id="testDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currentLevel">Current Level:</label>
+                        <select id="currentLevel">
+                            <option value="beginner">Beginner (Band 3-4)</option>
+                            <option value="intermediate">Intermediate (Band 5-6)</option>
+                            <option value="advanced">Advanced (Band 6.5-7)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="targetScore">Target Band Score:</label>
+                        <select id="targetScore">
+                            <option value="6">Band 6</option>
+                            <option value="6.5">Band 6.5</option>
+                            <option value="7">Band 7</option>
+                            <option value="7.5">Band 7.5</option>
+                            <option value="8">Band 8+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studyHours">Daily Study Hours Available:</label>
+                        <input type="number" id="studyHours" min="1" max="8" value="2">
+                    </div>
+                    <button class="btn-primary" onclick="generateStudyPlan()">Generate Study Plan</button>
+                </div>
+                <div id="planOutput" class="plan-output"></div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <div class="container">
+                <h2>Free IELTS Resources</h2>
+                <p class="subtitle">Curated collection of high-quality free resources for IELTS General Training</p>
+
+                <div class="resource-tabs">
+                    <button class="tab-btn active" onclick="showResourceTab('reading')">Reading</button>
+                    <button class="tab-btn" onclick="showResourceTab('listening')">Listening</button>
+                    <button class="tab-btn" onclick="showResourceTab('writing')">Writing</button>
+                    <button class="tab-btn" onclick="showResourceTab('speaking')">Speaking</button>
+                </div>
+
+                <div id="reading" class="resource-content active">
+                    <h3>Reading Resources</h3>
+                    <div class="resource-list" id="readingResources"></div>
+                </div>
+
+                <div id="listening" class="resource-content">
+                    <h3>Listening Resources</h3>
+                    <div class="resource-list" id="listeningResources"></div>
+                </div>
+
+                <div id="writing" class="resource-content">
+                    <h3>Writing Resources</h3>
+                    <div class="resource-list" id="writingResources"></div>
+                </div>
+
+                <div id="speaking" class="resource-content">
+                    <h3>Speaking Resources</h3>
+                    <div class="resource-list" id="speakingResources"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vocabulary Section -->
+        <section id="vocabulary" class="section">
+            <div class="container">
+                <h2>Vocabulary Builder</h2>
+                <p class="subtitle">Master essential IELTS vocabulary with interactive flashcards</p>
+
+                <div class="vocab-controls">
+                    <select id="vocabCategory" onchange="loadVocabulary()">
+                        <option value="academic">Academic Words</option>
+                        <option value="everyday">Everyday English</option>
+                        <option value="workplace">Workplace Vocabulary</option>
+                        <option value="descriptive">Descriptive Adjectives</option>
+                        <option value="phrasal">Phrasal Verbs</option>
+                    </select>
+                    <div class="vocab-stats">
+                        <span>Card <span id="cardNumber">1</span> of <span id="totalCards">50</span></span>
+                        <span>Mastered: <span id="masteredCount">0</span></span>
+                    </div>
+                </div>
+
+                <div class="flashcard" onclick="flipCard()">
+                    <div class="flashcard-inner" id="flashcardInner">
+                        <div class="flashcard-front">
+                            <div class="word" id="vocabWord">Click to start</div>
+                            <div class="hint">Click to see definition</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="definition" id="vocabDefinition">Definition will appear here</div>
+                            <div class="example" id="vocabExample">Example sentence will appear here</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocab-buttons">
+                    <button class="btn-secondary" onclick="previousCard()">Previous</button>
+                    <button class="btn-success" onclick="markMastered()">Mark as Mastered</button>
+                    <button class="btn-secondary" onclick="nextCard()">Next</button>
+                    <button class="btn-primary" onclick="shuffleCards()">Shuffle</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="section">
+            <div class="container">
+                <h2>Your Progress</h2>
+                <p class="subtitle">Track your improvement over time</p>
+
+                <div class="progress-overview">
+                    <div class="progress-card">
+                        <h3>Study Streak</h3>
+                        <div class="big-number" id="studyStreak">0</div>
+                        <p>days</p>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Total Study Time</h3>
+                        <div class="big-number" id="totalHours">0</div>
+                        <p>hours</p>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Vocabulary Mastered</h3>
+                        <div class="big-number" id="vocabMastered">0</div>
+                        <p>words</p>
+                    </div>
+                </div>
+
+                <div class="practice-log">
+                    <h3>Practice Test Scores</h3>
+                    <button class="btn-primary" onclick="showScoreForm()">Add Practice Score</button>
+
+                    <div id="scoreForm" class="score-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="scoreDate">Date:</label>
+                            <input type="date" id="scoreDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="readingScore">Reading Score:</label>
+                            <input type="number" id="readingScore" min="0" max="9" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="listeningScore">Listening Score:</label>
+                            <input type="number" id="listeningScore" min="0" max="9" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="writingScore">Writing Score:</label>
+                            <input type="number" id="writingScore" min="0" max="9" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="speakingScore">Speaking Score:</label>
+                            <input type="number" id="speakingScore" min="0" max="9" step="0.5">
+                        </div>
+                        <button class="btn-success" onclick="saveScore()">Save Score</button>
+                        <button class="btn-secondary" onclick="hideScoreForm()">Cancel</button>
+                    </div>
+
+                    <div id="scoreHistory" class="score-history"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>IELTS Study Hub - Free resources for IELTS General Training success</p>
+            <p>All resources are freely available. Study smart, score high!</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
