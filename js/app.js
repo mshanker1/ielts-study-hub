@@ -1,4 +1,5 @@
 // Global State
+let currentExam = 'ielts'; // 'ielts' or 'celpip'
 let currentVocabCategory = 'academic';
 let currentCardIndex = 0;
 let masteredWords = new Set();
@@ -14,6 +15,44 @@ document.addEventListener('DOMContentLoaded', function() {
     updateProgress();
     setMinDate();
 });
+
+// Exam Selection
+function selectExam(examType) {
+    currentExam = examType;
+    saveToLocalStorage();
+
+    // Update UI
+    document.querySelectorAll('.exam-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.closest('.exam-btn').classList.add('active');
+
+    // Update exam name in header
+    const examName = examType === 'ielts' ? 'IELTS' : 'CELPIP';
+    document.getElementById('exam-name').textContent = examName;
+
+    // Update vocabulary subtitle
+    const vocabSubtitle = document.querySelector('#vocabulary .subtitle');
+    if (vocabSubtitle) {
+        vocabSubtitle.textContent = `Master essential ${examName} vocabulary with interactive flashcards`;
+    }
+
+    // Show/hide Canadian English option for CELPIP
+    const canadianOption = document.querySelector('.celpip-only');
+    if (canadianOption) {
+        canadianOption.style.display = examType === 'celpip' ? 'block' : 'none';
+    }
+
+    // Reset vocab category if Canadian is selected and switching to IELTS
+    if (examType === 'ielts' && currentVocabCategory === 'canadian') {
+        currentVocabCategory = 'academic';
+        document.getElementById('vocabCategory').value = 'academic';
+    }
+
+    // Reload resources and vocabulary for new exam
+    loadResources();
+    loadVocabulary();
+}
 
 // Navigation
 function setupNavigation() {
@@ -92,15 +131,23 @@ function createStudyPlan(weeks, level, target, hours, days) {
         currentLevel: level,
         targetScore: target,
         dailyHours: hours,
+        exam: currentExam,
         weeks: []
     };
 
-    const focusAreas = {
+    const ieltsFocusAreas = {
         beginner: ['Basic vocabulary', 'Simple grammar', 'Reading practice', 'Listening comprehension'],
         intermediate: ['Advanced vocabulary', 'Complex grammar', 'Writing Task 1 & 2', 'Speaking fluency'],
         advanced: ['Idioms and collocations', 'Academic writing', 'Advanced reading strategies', 'Pronunciation refinement']
     };
 
+    const celpipFocusAreas = {
+        beginner: ['Basic Canadian English', 'Email writing basics', 'Listening to accents', 'Speaking practice'],
+        intermediate: ['Canadian idioms', 'Survey responses', 'Comprehension strategies', 'Fluency development'],
+        advanced: ['Advanced vocabulary', 'Complex email scenarios', 'Inference skills', 'Natural pronunciation']
+    };
+
+    const focusAreas = currentExam === 'ielts' ? ieltsFocusAreas : celpipFocusAreas;
     const weeklyFocus = focusAreas[level];
 
     for (let i = 1; i <= Math.min(weeks, 12); i++) {
@@ -233,8 +280,11 @@ function loadResourceCategory(category) {
     const container = document.getElementById(category + 'Resources');
     if (!container) return;
 
+    // Select the correct resource database based on current exam
+    const resources = currentExam === 'ielts' ? ieltsResources : celpipResources;
+
     let html = '';
-    ieltsResources[category].forEach(resource => {
+    resources[category].forEach(resource => {
         html += `
             <div class="resource-item">
                 <h4>${resource.title}</h4>
@@ -271,7 +321,9 @@ function loadVocabulary() {
 }
 
 function updateVocabCard() {
-    const words = vocabularyData[currentVocabCategory];
+    // Select the correct vocabulary database based on current exam
+    const vocabData = currentExam === 'ielts' ? vocabularyData : celpipVocabularyData;
+    const words = vocabData[currentVocabCategory];
     if (!words || words.length === 0) return;
 
     const card = words[currentCardIndex];
@@ -294,21 +346,24 @@ function flipCard() {
 }
 
 function nextCard() {
-    const words = vocabularyData[currentVocabCategory];
+    const vocabData = currentExam === 'ielts' ? vocabularyData : celpipVocabularyData;
+    const words = vocabData[currentVocabCategory];
     currentCardIndex = (currentCardIndex + 1) % words.length;
     updateVocabCard();
 }
 
 function previousCard() {
-    const words = vocabularyData[currentVocabCategory];
+    const vocabData = currentExam === 'ielts' ? vocabularyData : celpipVocabularyData;
+    const words = vocabData[currentVocabCategory];
     currentCardIndex = (currentCardIndex - 1 + words.length) % words.length;
     updateVocabCard();
 }
 
 function markMastered() {
-    const words = vocabularyData[currentVocabCategory];
+    const vocabData = currentExam === 'ielts' ? vocabularyData : celpipVocabularyData;
+    const words = vocabData[currentVocabCategory];
     const currentWord = words[currentCardIndex];
-    const wordKey = `${currentVocabCategory}-${currentWord.word}`;
+    const wordKey = `${currentExam}-${currentVocabCategory}-${currentWord.word}`;
 
     masteredWords.add(wordKey);
     saveToLocalStorage();
@@ -319,17 +374,19 @@ function markMastered() {
 }
 
 function shuffleCards() {
-    const words = vocabularyData[currentVocabCategory];
+    const vocabData = currentExam === 'ielts' ? vocabularyData : celpipVocabularyData;
+    const words = vocabData[currentVocabCategory];
     currentCardIndex = Math.floor(Math.random() * words.length);
     updateVocabCard();
 }
 
 function updateMasteredCount() {
-    const categoryWords = vocabularyData[currentVocabCategory];
+    const vocabData = currentExam === 'ielts' ? vocabularyData : celpipVocabularyData;
+    const categoryWords = vocabData[currentVocabCategory];
     let categoryMastered = 0;
 
     categoryWords.forEach(word => {
-        const wordKey = `${currentVocabCategory}-${word.word}`;
+        const wordKey = `${currentExam}-${currentVocabCategory}-${word.word}`;
         if (masteredWords.has(wordKey)) {
             categoryMastered++;
         }
@@ -474,26 +531,51 @@ function displayScoreHistory() {
 
 // Local Storage Functions
 function saveToLocalStorage() {
-    localStorage.setItem('ielts_mastered_words', JSON.stringify([...masteredWords]));
-    localStorage.setItem('ielts_practice_scores', JSON.stringify(practiceScores));
-    localStorage.setItem('ielts_study_plan', JSON.stringify(studyPlan));
+    localStorage.setItem('exam_type', currentExam);
+    localStorage.setItem('mastered_words', JSON.stringify([...masteredWords]));
+    localStorage.setItem('practice_scores', JSON.stringify(practiceScores));
+    localStorage.setItem('study_plan', JSON.stringify(studyPlan));
 }
 
 function loadFromLocalStorage() {
+    // Load exam type
+    const savedExam = localStorage.getItem('exam_type');
+    if (savedExam) {
+        currentExam = savedExam;
+        // Update UI to match saved exam
+        const examName = currentExam === 'ielts' ? 'IELTS' : 'CELPIP';
+        document.getElementById('exam-name').textContent = examName;
+
+        // Update active exam button
+        document.querySelectorAll('.exam-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        const activeBtn = document.querySelector(`.exam-btn[onclick*="${currentExam}"]`);
+        if (activeBtn) {
+            activeBtn.classList.add('active');
+        }
+
+        // Show/hide Canadian English option
+        const canadianOption = document.querySelector('.celpip-only');
+        if (canadianOption) {
+            canadianOption.style.display = currentExam === 'celpip' ? 'block' : 'none';
+        }
+    }
+
     // Load mastered words
-    const savedWords = localStorage.getItem('ielts_mastered_words');
+    const savedWords = localStorage.getItem('mastered_words');
     if (savedWords) {
         masteredWords = new Set(JSON.parse(savedWords));
     }
 
     // Load practice scores
-    const savedScores = localStorage.getItem('ielts_practice_scores');
+    const savedScores = localStorage.getItem('practice_scores');
     if (savedScores) {
         practiceScores = JSON.parse(savedScores);
     }
 
     // Load study plan
-    const savedPlan = localStorage.getItem('ielts_study_plan');
+    const savedPlan = localStorage.getItem('study_plan');
     if (savedPlan) {
         studyPlan = JSON.parse(savedPlan);
         if (studyPlan) {

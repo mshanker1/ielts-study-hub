@@ -102,6 +102,63 @@ main {
     margin-bottom: 2rem;
 }
 
+/* Exam Selector */
+.exam-selector {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: #f7fafc;
+    border-radius: 15px;
+}
+
+.exam-selector h3 {
+    font-size: 1.5rem;
+    color: #2d3748;
+    margin-bottom: 1.5rem;
+}
+
+.exam-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.exam-btn {
+    background: white;
+    border: 3px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.exam-btn:hover {
+    border-color: #667eea;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+}
+
+.exam-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    color: white;
+}
+
+.exam-btn h4 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.exam-btn p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.exam-btn.active h4,
+.exam-btn.active p {
+    color: white;
+}
+
 .hero-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -115,6 +172,12 @@ main {
     padding: 2rem;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
 }
 
 .stat-card h3 {
@@ -498,6 +561,14 @@ footer {
 
     .hero h2 {
         font-size: 2rem;
+    }
+
+    .exam-selector h3 {
+        font-size: 1.3rem;
+    }
+
+    .exam-buttons {
+        grid-template-columns: 1fr;
     }
 
     .hero-stats {

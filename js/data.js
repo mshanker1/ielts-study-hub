@@ -1,4 +1,4 @@
-// IELTS Resources Database
+// Resources Database by Exam Type
 const ieltsResources = {
     reading: [
         {
@@ -101,6 +101,98 @@ const ieltsResources = {
             title: "IELTS Speaking Assistant",
             description: "Practice speaking with common IELTS questions and topics.",
             url: "https://www.ieltsadvantage.com/ielts-speaking-topics/"
+        }
+    ]
+};
+
+// CELPIP Resources Database
+const celpipResources = {
+    reading: [
+        {
+            title: "CELPIP Official Practice Tests",
+            description: "Official CELPIP practice tests with authentic reading passages and comprehension questions.",
+            url: "https://www.celpip.ca/prepare-for-celpip/free-resources/"
+        },
+        {
+            title: "Paragon Testing - CELPIP Reading Tips",
+            description: "Comprehensive reading strategies and sample questions for CELPIP General Test.",
+            url: "https://www.paragontesting.ca/prepare-for-celpip/reading/"
+        },
+        {
+            title: "CELPIP Store - Free Practice Materials",
+            description: "Free sample questions and practice materials for CELPIP reading section.",
+            url: "https://www.celpipstore.com/collections/free-resources"
+        },
+        {
+            title: "CELPIP Reading Practice - StudyPug",
+            description: "Practice materials and tips for mastering CELPIP reading comprehension.",
+            url: "https://www.studypug.com/celpip-reading"
+        }
+    ],
+    listening: [
+        {
+            title: "CELPIP Official Listening Practice",
+            description: "Official listening practice materials with audio samples and question types.",
+            url: "https://www.celpip.ca/prepare-for-celpip/free-resources/"
+        },
+        {
+            title: "Paragon Testing - Listening Tips",
+            description: "Expert tips and strategies for CELPIP listening section.",
+            url: "https://www.paragontesting.ca/prepare-for-celpip/listening/"
+        },
+        {
+            title: "CBC Radio - Canadian English Listening",
+            description: "Improve listening skills with authentic Canadian English content.",
+            url: "https://www.cbc.ca/radio"
+        },
+        {
+            title: "CELPIP Listening Practice Tests",
+            description: "Free listening exercises focusing on Canadian English pronunciation.",
+            url: "https://www.celpipstore.com/collections/listening"
+        }
+    ],
+    writing: [
+        {
+            title: "CELPIP Official Writing Resources",
+            description: "Official writing tasks, sample responses, and scoring criteria.",
+            url: "https://www.celpip.ca/prepare-for-celpip/free-resources/"
+        },
+        {
+            title: "Paragon Testing - Writing Tips",
+            description: "Comprehensive guide for CELPIP writing tasks (email and survey response).",
+            url: "https://www.paragontesting.ca/prepare-for-celpip/writing/"
+        },
+        {
+            title: "CELPIP Writing Samples",
+            description: "Sample writing tasks with high-scoring responses and analysis.",
+            url: "https://www.celpipstore.com/collections/writing-samples"
+        },
+        {
+            title: "CELPIP Writing Task Guide",
+            description: "Detailed guide covering both Task 1 (email) and Task 2 (survey response).",
+            url: "https://hzadeducation.com/product/celpip-writing/"
+        }
+    ],
+    speaking: [
+        {
+            title: "CELPIP Official Speaking Practice",
+            description: "Official speaking tasks and sample responses with scoring guidelines.",
+            url: "https://www.celpip.ca/prepare-for-celpip/free-resources/"
+        },
+        {
+            title: "Paragon Testing - Speaking Tips",
+            description: "Expert strategies for all CELPIP speaking tasks.",
+            url: "https://www.paragontesting.ca/prepare-for-celpip/speaking/"
+        },
+        {
+            title: "CELPIP Speaking Practice Questions",
+            description: "Practice questions for all 8 speaking tasks with tips and strategies.",
+            url: "https://www.celpipstore.com/collections/speaking"
+        },
+        {
+            title: "CELPIP Speaking Templates",
+            description: "Useful templates and structures for CELPIP speaking responses.",
+            url: "https://hzadeducation.com/product/celpip-speaking/"
         }
     ]
 };
@@ -368,5 +460,86 @@ const vocabularyData = {
         { word: "Wind up", definition: "To end up or conclude", example: "We wound up at a nice restaurant." },
         { word: "Write down", definition: "To record in writing", example: "Write down the important points." },
         { word: "Zoom in", definition: "To focus closely on", example: "Zoom in on the details." }
+    ]
+};
+
+// CELPIP Vocabulary - Canadian English and General Usage
+const celpipVocabularyData = {
+    academic: [
+        { word: "Analyze", definition: "To examine something in detail", example: "Scientists analyze data to understand patterns." },
+        { word: "Comprehensive", definition: "Complete and including everything", example: "The report provides a comprehensive overview of the issue." },
+        { word: "Demonstrate", definition: "To show clearly", example: "The study demonstrates the benefits of exercise." },
+        { word: "Evaluate", definition: "To assess the value or quality of something", example: "Teachers evaluate student performance regularly." },
+        { word: "Hypothesis", definition: "A proposed explanation that can be tested", example: "The scientist developed a hypothesis about climate change." },
+        { word: "Methodology", definition: "A system of methods used in a particular field", example: "The research methodology was clearly explained." },
+        { word: "Significant", definition: "Important or notable", example: "There was a significant increase in sales." },
+        { word: "Substantial", definition: "Considerable in amount or degree", example: "The project requires substantial funding." },
+        { word: "Theory", definition: "A system of ideas explaining something", example: "Darwin's theory of evolution changed biology." },
+        { word: "Valid", definition: "Logical and true", example: "She raised a valid point in the discussion." }
+    ],
+    canadian: [
+        { word: "Toque", definition: "A knitted winter hat", example: "Don't forget your toque when going outside in winter." },
+        { word: "Loonie", definition: "Canadian one-dollar coin", example: "The coffee costs two loonies." },
+        { word: "Toonie", definition: "Canadian two-dollar coin", example: "I need a toonie for the parking meter." },
+        { word: "Chesterfield", definition: "A couch or sofa (traditional Canadian)", example: "Have a seat on the chesterfield." },
+        { word: "Double-double", definition: "Coffee with two creams and two sugars", example: "I'll have a double-double, please." },
+        { word: "Eh", definition: "A question tag used in Canadian English", example: "Nice weather today, eh?" },
+        { word: "Washroom", definition: "Bathroom or restroom", example: "Where's the washroom?" },
+        { word: "Parkade", definition: "Parking garage", example: "Park your car in the parkade." },
+        { word: "Pencil crayon", definition: "Colored pencil", example: "Use pencil crayons for the drawing." },
+        { word: "Garburator", definition: "Garbage disposal unit", example: "Don't put that down the garburator." },
+        { word: "Hydro", definition: "Electricity (in some provinces)", example: "The hydro bill is due next week." },
+        { word: "Serviette", definition: "Napkin", example: "Pass me a serviette, please." },
+        { word: "Pop", definition: "Soft drink or soda", example: "Would you like some pop?" },
+        { word: "Bachelor", definition: "Studio apartment", example: "She lives in a bachelor apartment downtown." },
+        { word: "Runners", definition: "Athletic shoes, sneakers", example: "I need new runners for jogging." }
+    ],
+    everyday: [
+        { word: "Accommodate", definition: "To provide lodging or adjust to", example: "The hotel can accommodate 200 guests." },
+        { word: "Appreciate", definition: "To recognize the value of something", example: "I appreciate your help with this project." },
+        { word: "Collaborate", definition: "To work together", example: "We collaborate with several organizations." },
+        { word: "Enhance", definition: "To improve or increase quality", example: "This software enhances productivity." },
+        { word: "Maintain", definition: "To keep in good condition", example: "It's important to maintain friendships." },
+        { word: "Participate", definition: "To take part in", example: "Everyone is encouraged to participate." },
+        { word: "Reliable", definition: "Dependable and trustworthy", example: "He's a reliable employee." },
+        { word: "Communicate", definition: "To share information", example: "We communicate via email." },
+        { word: "Convenient", definition: "Easy to use or suitable", example: "Online shopping is very convenient." },
+        { word: "Efficient", definition: "Working well without waste", example: "This is a more efficient method." }
+    ],
+    workplace: [
+        { word: "Agenda", definition: "A list of items to be discussed", example: "Let's review the meeting agenda." },
+        { word: "Collaborate", definition: "To work jointly with others", example: "Teams collaborate on projects." },
+        { word: "Deadline", definition: "The latest time by which something must be completed", example: "The project deadline is Friday." },
+        { word: "Delegate", definition: "To assign tasks to others", example: "Good managers delegate effectively." },
+        { word: "Implement", definition: "To put a plan into action", example: "We'll implement changes next month." },
+        { word: "Objective", definition: "A goal or aim", example: "Our main objective is customer satisfaction." },
+        { word: "Productive", definition: "Achieving good results", example: "It was a productive meeting." },
+        { word: "Strategy", definition: "A plan of action", example: "We developed a marketing strategy." },
+        { word: "Benchmark", definition: "A standard for comparison", example: "We use industry benchmarks." },
+        { word: "Coordinate", definition: "To organize different parts to work together", example: "I'll coordinate the event." }
+    ],
+    descriptive: [
+        { word: "Abundant", definition: "Existing in large quantities", example: "Canada has abundant natural resources." },
+        { word: "Beneficial", definition: "Having a good effect", example: "Exercise is beneficial for health." },
+        { word: "Diverse", definition: "Showing variety", example: "Toronto has a diverse population." },
+        { word: "Exceptional", definition: "Unusually good", example: "She did an exceptional job." },
+        { word: "Extensive", definition: "Large in amount or scope", example: "He has extensive experience." },
+        { word: "Favorable", definition: "Positive or advantageous", example: "The conditions are favorable." },
+        { word: "Crucial", definition: "Extremely important", example: "This is a crucial decision." },
+        { word: "Essential", definition: "Absolutely necessary", example: "Water is essential for life." },
+        { word: "Significant", definition: "Important or noteworthy", example: "We made significant progress." },
+        { word: "Vital", definition: "Extremely important", example: "Sleep is vital for health." }
+    ],
+    phrasal: [
+        { word: "Break down", definition: "To stop working (machine) or analyze in detail", example: "The car broke down on the highway." },
+        { word: "Bring up", definition: "To mention or raise (a topic)", example: "She brought up an important issue." },
+        { word: "Call off", definition: "To cancel", example: "They called off the meeting." },
+        { word: "Carry out", definition: "To perform or complete", example: "We carried out the experiment." },
+        { word: "Deal with", definition: "To handle or manage", example: "How do you deal with stress?" },
+        { word: "Figure out", definition: "To understand or solve", example: "I can't figure out this problem." },
+        { word: "Get along", definition: "To have a good relationship", example: "We get along well." },
+        { word: "Look into", definition: "To investigate", example: "We'll look into the matter." },
+        { word: "Point out", definition: "To indicate or mention", example: "He pointed out the error." },
+        { word: "Work out", definition: "To exercise or solve", example: "I work out three times a week." }
     ]
 };

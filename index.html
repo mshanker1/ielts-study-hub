@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IELTS Study Hub - Master Your IELTS General Test</title>
+    <title>English Test Study Hub - IELTS & CELPIP Preparation</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <nav class="navbar">
         <div class="container">
-            <h1 class="logo">IELTS Study Hub</h1>
+            <h1 class="logo"><span id="exam-name">IELTS</span> Study Hub</h1>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#study-plan" class="nav-link">Study Plan</a></li>
@@ -25,8 +25,24 @@
         <section id="home" class="section active">
             <div class="container">
                 <div class="hero">
-                    <h2>Master Your IELTS General Test</h2>
+                    <h2>Master Your English Proficiency Test</h2>
                     <p>Comprehensive study resources, personalized plans, and vocabulary building - all free!</p>
+
+                    <!-- Exam Selection -->
+                    <div class="exam-selector">
+                        <h3>Choose Your Exam:</h3>
+                        <div class="exam-buttons">
+                            <button class="exam-btn active" onclick="selectExam('ielts')">
+                                <h4>IELTS</h4>
+                                <p>General Training</p>
+                            </button>
+                            <button class="exam-btn" onclick="selectExam('celpip')">
+                                <h4>CELPIP</h4>
+                                <p>General Test</p>
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="hero-stats">
                         <div class="stat-card" onclick="showSection('resources'); showResourceTab('reading')" style="cursor: pointer;">
                             <h3>Reading</h3>
@@ -135,6 +151,7 @@
                         <option value="workplace">Workplace Vocabulary</option>
                         <option value="descriptive">Descriptive Adjectives</option>
                         <option value="phrasal">Phrasal Verbs</option>
+                        <option value="canadian" class="celpip-only" style="display:none;">Canadian English</option>
                     </select>
                     <div class="vocab-stats">
                         <span>Card <span id="cardNumber">1</span> of <span id="totalCards">50</span></span>
@@ -225,7 +242,7 @@
 
     <footer>
         <div class="container">
-            <p>IELTS Study Hub - Free resources for IELTS General Training success</p>
+            <p>English Test Study Hub - Free resources for IELTS & CELPIP success</p>
             <p>All resources are freely available. Study smart, score high!</p>
         </div>
     </footer>
